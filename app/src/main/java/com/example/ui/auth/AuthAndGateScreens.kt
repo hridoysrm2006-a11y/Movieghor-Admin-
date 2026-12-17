@@ -72,13 +72,8 @@ fun AdminSignInScreen(
     var isLoading by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
 
-    val databaseId = remember(context) {
-        try {
-            context.getString(R.string.firestore_database_id)
-        } catch (_: Exception) {
-            ""
-        }
-    }
+    // FirebaseFirestore.getInstance() uses the project default database.
+    val databaseId = "(default)"
 
     Box(
         modifier = modifier
