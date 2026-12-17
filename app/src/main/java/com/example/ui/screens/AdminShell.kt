@@ -128,9 +128,6 @@ fun AdminShell(
     val dbCountsState by opsVM.dbCountsState.collectAsStateWithLifecycle()
     val exportedColJson by opsVM.exportedCollectionJson.collectAsStateWithLifecycle()
     val apiPingResult by opsVM.apiPingResult.collectAsStateWithLifecycle()
-    val chatMessages by opsVM.chatMessages.collectAsStateWithLifecycle()
-    val chatState by opsVM.chatState.collectAsStateWithLifecycle()
-    val insightsState by opsVM.insightsState.collectAsStateWithLifecycle()
 
     val sessionMsg by sessionVM.actionMessage.collectAsStateWithLifecycle()
     val catalogMsg by catalogVM.feedback.collectAsStateWithLifecycle()
@@ -291,14 +288,6 @@ fun AdminShell(
         }
     }
 
-    val platformSnapshot = remember(movies, series, anime, users, reports, streams) {
-        "Movies=${movies.size} (published=${movies.count { it.status == "published" }}), " +
-            "Series=${series.size}, Episodes=${episodes.size}, Anime=${anime.size}, " +
-            "Users=${users.size} (active=${users.count { it.accountStatus == "active" }}), " +
-            "OpenReports=${reports.count { it.status == "open" }}, " +
-            "Streams=${streams.size} (broken=${streams.count { it.healthStatus == "broken" }})."
-    }
-
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
         val usePermanentDrawer = maxWidth >= 900.dp
 
@@ -411,14 +400,6 @@ fun AdminShell(
                                 streams = streams,
                                 analyticsEvents = analyticsEvents,
                                 onLogEvent = { opsVM.saveManagedRecord("analytics_events", it) }
-                            )
-                            AdminModule.AI_ASSISTANT -> AiAssistantScreen(
-                                messages = chatMessages,
-                                chatState = chatState,
-                                insightsState = insightsState,
-                                platformSnapshotText = platformSnapshot,
-                                onSendPrompt = { prompt -> opsVM.sendAiPrompt(prompt, platformSnapshot) },
-                                onGenerateInsights = { opsVM.generateSmartInsights(platformSnapshot) }
                             )
                             AdminModule.ADMIN_TASKS -> AdminTasksScreen(
                                 tasks = adminTasks,
