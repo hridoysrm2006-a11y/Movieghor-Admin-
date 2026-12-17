@@ -19,12 +19,20 @@
 
 ## 2. Firebase Setup Guide
 
-1. **Firebase Project & Named Database**:
-   - The app connects to the configured Firebase project (`app/google-services.json`) and named Firestore database ID (`app/src/main/res/values/firebase_applet_config.xml` -> `R.string.firestore_database_id`).
-   - All Firestore calls resolve `FirebaseFirestore.getInstance(context.getString(R.string.firestore_database_id))`.
-2. **Connecting the Consumer App (`MovieGhor`)**:
-   - Point both `MovieGhor` and `MovieGhor Admin` to the **same Firebase Project** so both apps read/write the shared collections (`movies`, `series`, `seasons`, `episodes`, `anime`, `stream_sources`, `users`, `community_posts`, `comments`, `reports`, `homepage_config`, `categories`, `notifications`, `movie_requests`, `support_tickets`, `analytics_events`, `app_config`).
-   - Keep `admins`, `admin_roles`, `admin_audit_logs`, and `admin_tasks` strictly restricted to administrator UIDs.
+1. **Firebase Project & Firestore Database**:
+   - The MovieGhor consumer repository currently identifies Firebase project ID `streaming-5a058` in its `app/google-services.json`.
+   - The consumer app calls `FirebaseFirestore.getInstance()`, which selects the **default Firestore database**. MovieGhor Admin now also calls `FirebaseFirestore.getInstance()`; it no longer selects the AI Studio-generated named database.
+   - Both apps must use project `streaming-5a058` and the same default Firestore database before any shared-data feature is enabled.
+2. **Register MovieGhor Admin as a second Android app**:
+   - In Firebase Console, open project `streaming-5a058` -> Project settings -> Your apps -> Add app -> Android.
+   - Register the exact Admin application ID: `com.aistudio.movieghoradmin.kxmpzq`.
+   - Download the newly generated `google-services.json` for that Admin app and place it at `app/google-services.json` in this repository. Do **not** simply copy the consumer app's JSON: its Android package is different.
+   - Register the Admin app's debug/release SHA-1 and SHA-256 fingerprints for Google Sign-In and App Check. Keep the existing application ID unless you intentionally register a different one.
+3. **Shared collections**:
+   - Shared data collections must be mapped to the consumer app's real schema before enabling Admin writes. Do not assume every proposed collection already exists in the consumer app.
+   - Keep `admins`, `admin_roles`, `admin_audit_logs`, and `admin_tasks` restricted to authorized administrator identities.
+4. **App Check & OAuth SHA Fingerprints**:
+   - Verify the Admin app's debug/release SHA-1 / SHA-256 certificates in Firebase Console. Enable App Check enforcement only after both app registrations and providers have been tested.
 3. **App Check & OAuth SHA Fingerprints**:
    - Ensure debug & release SHA-1 / SHA-256 certificates are registered in Firebase Console -> Project Settings -> Your Android App, and enable App Check enforcement once verified.
 
@@ -61,7 +69,8 @@
 ## 5. Project Build Instructions
 
 1. Ensure JDK 11+ and Android SDK (API 36) are configured (`ANDROID_SDK_ROOT` environment variable).
-2. Place `app/google-services.json` and `app/src/main/res/values/firebase_applet_config.xml` for your target Firebase project (pre-provisioned in this workspace).
+2. Register `com.aistudio.movieghoradmin.kxmpzq` as an Android app in Firebase project `streaming-5a058`, then place that app-specific downloaded file at `app/google-services.json`. The consumer app's JSON cannot be reused unless it contains a matching Android client entry.
+3. The app uses the default Firestore database via `FirebaseFirestore.getInstance()`; do not restore the old AI Studio named database ID.
 3. Never store API keys in source code or `local.properties`; use the Secrets panel / `.env` if external third-party secrets are added later.
 4. Build debug APK:
    ```bash
