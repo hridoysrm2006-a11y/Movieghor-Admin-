@@ -6,12 +6,12 @@
 
 ## 1. Architecture Overview
 
-- **Package / Application ID**: `com.aistudio.movieghoradmin.kxmpzq` (isolated from consumer MovieGhor)
+- **Package / Application ID**: `com.hridoy.movieghoradmin` (isolated from consumer MovieGhor)
 - **UI**: Jetpack Compose + Material 3 dark cinematic OTT theme (`ObsidianBlack` / `DeepCharcoal` / `VioletPrimary` / `ElectricCyan`), custom bundled Google Fonts (`Space Grotesk`, `Plus Jakarta Sans`, `JetBrains Mono`), custom Canvas charts, adaptive `PermanentNavigationDrawer` (tablet/wide) & `ModalNavigationDrawer` (mobile).
 - **State & Architecture**: MVVM + Repository pattern (`AdminSessionViewModel`, `CatalogViewModel`, `CommunityUsersViewModel`, `OperationsViewModel`) backed by real-time Firestore `snapshots()` Flows and `UiState<T>`.
 - **Backend & Security**:
   - **Authentication**: Google Sign-In via Jetpack `CredentialManager` (`GetSignInWithGoogleOption` + `GetGoogleIdOption` auto-sign-in). No insecure local boolean or hardcoded email shortcuts; no client-editable privileges.
-  - **App Check**: Initialized in `MainActivity.onCreate()` before any Firebase or ViewModel call (`DebugAppCheckProviderFactory` in debug / `RecaptchaAppCheckProviderFactory` in release).
+  - **App Check**: Initialized in `MainActivity.onCreate()` before any Firebase or ViewModel call (`DebugAppCheckProviderFactory` in debug / `PlayIntegrityAppCheckProviderFactory` in release).
   - **Media Playback Testing**: `androidx.media3:media3-exoplayer` + `media3-exoplayer-hls` + `media3-exoplayer-dash` + `media3-ui` for live stream validation inside `StreamingScreen`.
   - **AI Intelligence**: Firebase AI Logic (`Firebase.ai`) with `gemini-4-hydrogen` + `gemini-3.5-flash-lite` failover for the **AI Admin Assistant** and structured **Smart Analytics Insights** (`AiAdminRepository`).
 
@@ -27,7 +27,7 @@
    - In Firebase Console, open project `streaming-5a058` -> Project settings -> Your apps -> Add app -> Android.
    - Register the exact Admin application ID: `com.aistudio.movieghoradmin.kxmpzq`.
    - Download the newly generated `google-services.json` for that Admin app and place it at `app/google-services.json` in this repository. Do **not** simply copy the consumer app's JSON: its Android package is different.
-   - Register the Admin app's debug/release SHA-1 and SHA-256 fingerprints for Google Sign-In and App Check. Keep the existing application ID unless you intentionally register a different one.
+   - Register the Admin app's debug/release SHA-1 and SHA-256 fingerprints for Google Sign-In and Play Integrity App Check.
 3. **Shared collections**:
    - Shared data collections must be mapped to the consumer app's real schema before enabling Admin writes. Do not assume every proposed collection already exists in the consumer app.
    - Keep `admins`, `admin_roles`, `admin_audit_logs`, and `admin_tasks` restricted to authorized administrator identities.
@@ -71,7 +71,7 @@
 1. Ensure JDK 11+ and Android SDK (API 36) are configured (`ANDROID_SDK_ROOT` environment variable).
 2. Register `com.aistudio.movieghoradmin.kxmpzq` as an Android app in Firebase project `streaming-5a058`, then place that app-specific downloaded file at `app/google-services.json`. The consumer app's JSON cannot be reused unless it contains a matching Android client entry.
 3. The app uses the default Firestore database via `FirebaseFirestore.getInstance()`; do not restore the old AI Studio named database ID.
-3. Never store API keys in source code or `local.properties`; use the Secrets panel / `.env` if external third-party secrets are added later.
+3. Never store private API keys in source code or commit them to GitHub. Use local environment variables or a secure CI secret store for any required third-party secrets.
 4. Build debug APK:
    ```bash
    ./gradlew :app:assembleDebug
