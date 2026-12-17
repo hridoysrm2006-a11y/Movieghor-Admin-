@@ -15,7 +15,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.CloudDone
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Forum
@@ -139,13 +138,6 @@ fun DashboardScreen(
         // Quick Action Row
         item {
             LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                item {
-                    Button(onClick = { onNavigate(AdminModule.AI_ASSISTANT) }) {
-                        Icon(Icons.Default.AutoAwesome, contentDescription = null)
-                        Spacer(Modifier.width(6.dp))
-                        Text("AI Insights")
-                    }
-                }
                 item {
                     OutlinedButton(onClick = { onNavigate(AdminModule.MOVIES) }) {
                         Text("+ Add Movie")
