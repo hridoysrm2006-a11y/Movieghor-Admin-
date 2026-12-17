@@ -24,7 +24,6 @@ enum class AdminModule(
     // Group 1: Command & Intelligence
     DASHBOARD("dashboard", "Dashboard", NavigationGroup.COMMAND, "view_dashboard"),
     ANALYTICS("analytics", "Analytics", NavigationGroup.COMMAND, "view_analytics"),
-    AI_ASSISTANT("ai_assistant", "AI Admin Assistant", NavigationGroup.COMMAND, "view_dashboard"),
     ADMIN_TASKS("admin_tasks", "Tasks & Approvals", NavigationGroup.COMMAND, "view_dashboard"),
 
     // Group 2: Catalog & Streaming
