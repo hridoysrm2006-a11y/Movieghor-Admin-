@@ -1,23 +1,17 @@
 package com.example.ui.viewmodel
 
 import android.content.Context
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import coil.Coil
 import coil.annotation.ExperimentalCoilApi
 import com.example.core.UiState
 import com.example.core.unwrapFirestoreError
-import com.example.data.repository.AiAdminRepository
 import com.example.data.repository.ApiPingResult
 import com.example.data.repository.OperationsRepository
-import com.example.data.repository.SmartAnalyticsInsight
 import com.example.domain.model.ManagedRecord
-import com.google.firebase.ai.type.Content
-import com.google.firebase.ai.type.content
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -28,16 +22,8 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-data class AiChatMessage(
-    val id: String,
-    val isUser: Boolean,
-    val text: String,
-    val isStreaming: Boolean = false
-)
-
 class OperationsViewModel(
-    private val opsRepo: OperationsRepository,
-    private val aiRepo: AiAdminRepository
+    private val opsRepo: OperationsRepository
 ) : ViewModel() {
 
     private fun observe(collection: String): StateFlow<UiState<List<ManagedRecord>>> =
@@ -153,60 +139,4 @@ class OperationsViewModel(
         }
     }
 
-    fun sendAiPrompt(prompt: String, platformContext: String) {
-        if (prompt.isBlank()) return
-        val userMsgId = "u_${System.currentTimeMillis()}"
-        val modelMsgId = "m_${System.currentTimeMillis() + 1}"
-        val contextualPrompt = "$prompt\n\n[Live MovieGhor Admin Snapshot]\n$platformContext"
-
-        _chatMessages.value = _chatMessages.value +
-            AiChatMessage(userMsgId, isUser = true, text = prompt) +
-            AiChatMessage(modelMsgId, isUser = false, text = "", isStreaming = true)
-        _chatState.value = UiState.Loading
-
-        viewModelScope.launch {
-            try {
-                var finalReply = ""
-                aiRepo.streamAssistantReply(chatHistory.toList(), contextualPrompt).collect { partial ->
-                    finalReply = partial
-                    _chatMessages.value = _chatMessages.value.map { msg ->
-                        if (msg.id == modelMsgId) msg.copy(text = partial, isStreaming = true) else msg
-                    }
-                }
-                _chatMessages.value = _chatMessages.value.map { msg ->
-                    if (msg.id == modelMsgId) msg.copy(text = finalReply, isStreaming = false) else msg
-                }
-                chatHistory.add(content("user") { text(prompt) })
-                chatHistory.add(content("model") { text(finalReply) })
-                _chatState.value = UiState.Success(Unit)
-            } catch (e: TimeoutCancellationException) {
-                Log.e("OperationsVM", "AI Assistant timed out", e)
-                _chatMessages.value = _chatMessages.value.filterNot { it.id == modelMsgId && it.text.isBlank() }
-                _chatState.value = UiState.Error("Gemini request timed out. Please retry.")
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                Log.e("OperationsVM", "AI Assistant failed", e)
-                _chatMessages.value = _chatMessages.value.filterNot { it.id == modelMsgId && it.text.isBlank() }
-                _chatState.value = UiState.Error(e.localizedMessage ?: "AI Assistant request failed.")
-            }
-        }
-    }
-
-    fun generateSmartInsights(metricsSummary: String) {
-        viewModelScope.launch {
-            _insightsState.value = UiState.Loading
-            try {
-                val insight = aiRepo.generateSmartInsights(metricsSummary)
-                _insightsState.value = UiState.Success(insight)
-            } catch (e: TimeoutCancellationException) {
-                _insightsState.value = UiState.Error("Insights generation timed out. Please try again.")
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                Log.e("OperationsVM", "Smart insights failed", e)
-                _insightsState.value = UiState.Error(e.localizedMessage ?: "Failed to generate smart insights.")
-            }
-        }
-    }
 }
