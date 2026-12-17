@@ -31,7 +31,6 @@ import com.example.core.authStateFlow
 import com.example.core.configureAppCheck
 import com.example.core.performSignOut
 import com.example.data.repository.AdminAuthRepository
-import com.example.data.repository.AiAdminRepository
 import com.example.data.repository.CommunityAndUsersRepository
 import com.example.data.repository.ContentRepository
 import com.example.data.repository.OperationsRepository
@@ -98,7 +97,7 @@ fun MovieGhorAdminRoot() {
             FirebaseFirestore.getInstance()
         }
         val authRepo = remember(db) { AdminAuthRepository(db) }
-        val prefsRepo = remember(appContext) { PreferencesRepository(context) }
+        val prefsRepo = remember(context) { PreferencesRepository(context) }
 
         val sessionVM: AdminSessionViewModel = viewModel(
             key = "session_${user.uid}",
@@ -176,8 +175,7 @@ fun MovieGhorAdminRoot() {
                         factory = viewModelFactory {
                             initializer {
                                 OperationsViewModel(
-                                    opsRepo = OperationsRepository(db, authRepo),
-                                    aiRepo = AiAdminRepository()
+                                    opsRepo = OperationsRepository(db, authRepo)
                                 )
                             }
                         }
