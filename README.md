@@ -13,7 +13,7 @@
   - **Authentication**: Google Sign-In via Jetpack `CredentialManager` (`GetSignInWithGoogleOption` + `GetGoogleIdOption` auto-sign-in). No insecure local boolean or hardcoded email shortcuts; no client-editable privileges.
   - **App Check**: Initialized in `MainActivity.onCreate()` before any Firebase or ViewModel call (`DebugAppCheckProviderFactory` in debug / `PlayIntegrityAppCheckProviderFactory` in release).
   - **Media Playback Testing**: `androidx.media3:media3-exoplayer` + `media3-exoplayer-hls` + `media3-exoplayer-dash` + `media3-ui` for live stream validation inside `StreamingScreen`.
-  - **AI Intelligence**: Firebase AI Logic (`Firebase.ai`) with `gemini-4-hydrogen` + `gemini-3.5-flash-lite` failover for the **AI Admin Assistant** and structured **Smart Analytics Insights** (`AiAdminRepository`).
+  - **AI integrations**: None. Admin uses Firebase Authentication, Cloud Firestore, and App Check only; AI Studio / Gemini configuration is not included.
 
 ---
 
@@ -25,7 +25,7 @@
    - Both apps must use project `streaming-5a058` and the same default Firestore database before any shared-data feature is enabled.
 2. **Register MovieGhor Admin as a second Android app**:
    - In Firebase Console, open project `streaming-5a058` -> Project settings -> Your apps -> Add app -> Android.
-   - Register the exact Admin application ID: `com.aistudio.movieghoradmin.kxmpzq`.
+   - Register the exact Admin application ID: `com.hridoy.movieghoradmin`.
    - Download the newly generated `google-services.json` for that Admin app and place it at `app/google-services.json` in this repository. Do **not** simply copy the consumer app's JSON: its Android package is different.
    - Register the Admin app's debug/release SHA-1 and SHA-256 fingerprints for Google Sign-In and Play Integrity App Check.
 3. **Shared collections**:
@@ -86,7 +86,7 @@
 |---|---|---|---|---|
 | 1 | Command | Dashboard | Implemented | Multi-collection live flows + DataStore widgets |
 | 2 | Command | Analytics | Implemented | `analytics_events`, catalog/user telemetry, CSV Share |
-| 3 | Command | AI Admin Assistant & Insights | Implemented | Firebase AI Logic (`Firebase.ai` Gemini 4 / 3.5) |
+| 3 | Command | Admin Operations | Implemented | Firestore-backed operational tools |
 | 4 | Command | Tasks & Approvals | Implemented | `admin_tasks`, `reports`, `movie_requests`, `stream_sources` |
 | 5 | Catalog | Movies CMS | Implemented | `movies` (CRUD, bulk ops, JSON import/export) |
 | 6 | Catalog | Series / Seasons / Episodes | Implemented | `series`, `seasons`, `episodes` |
@@ -121,7 +121,6 @@
 | 35 | Governance | Admin Profile | Implemented | Personal profile, DataStore prefs, Credential Manager Sign-Out |
 
 ### 15 Enterprise Capabilities Included
-- AI Admin Assistant (streaming chat + live snapshot context)
 - Smart Analytics Insights (structured JSON scoring & recommendations)
 - Approval Workflows (`ADMIN_TASKS`, `REPORTS`, `COMMUNITY`, `MOVIE_REQUESTS`)
 - Global Command Search (`GlobalSearchDialog` across modules + live data)
