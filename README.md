@@ -69,7 +69,7 @@
 ## 5. Project Build Instructions
 
 1. Ensure JDK 11+ and Android SDK (API 36) are configured (`ANDROID_SDK_ROOT` environment variable).
-2. Register `com.aistudio.movieghoradmin.kxmpzq` as an Android app in Firebase project `streaming-5a058`, then place that app-specific downloaded file at `app/google-services.json`. The consumer app's JSON cannot be reused unless it contains a matching Android client entry.
+2. Register `com.hridoy.movieghoradmin` as an Android app in Firebase project `streaming-5a058`, then place that app-specific downloaded file at `app/google-services.json`. The consumer app's JSON cannot be reused unless it contains a matching Android client entry.
 3. The app uses the default Firestore database via `FirebaseFirestore.getInstance()`; do not restore the old AI Studio named database ID.
 3. Never store private API keys in source code or commit them to GitHub. Use local environment variables or a secure CI secret store for any required third-party secrets.
 4. Build debug APK:
@@ -121,7 +121,6 @@
 | 35 | Governance | Admin Profile | Implemented | Personal profile, DataStore prefs, Credential Manager Sign-Out |
 
 ### 15 Enterprise Capabilities Included
-- Smart Analytics Insights (structured JSON scoring & recommendations)
 - Approval Workflows (`ADMIN_TASKS`, `REPORTS`, `COMMUNITY`, `MOVIE_REQUESTS`)
 - Global Command Search (`GlobalSearchDialog` across modules + live data)
 - Live Activity Monitor (real-time Firestore audit & dashboard feed)
