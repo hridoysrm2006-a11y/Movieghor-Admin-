@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">MovieGhor Admin</string>
+    <string name="admin_subtitle">Enterprise OTT Control Center</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="unauthorized_title">Admin Access Required</string>
+    <string name="unauthorized_message">Your account is not registered as an active MovieGhor administrator. Contact a Super Admin to grant access.</string>
+    <string name="retry">Retry</string>
+    <string name="cancel">Cancel</string>
+    <string name="confirm">Confirm</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="search_placeholder">Global Command Search across modules, catalog &amp; users…</string>
+</resources>

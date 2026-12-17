@@ -1,0 +1,6 @@
+{
+  "name": "MovieGhor Admin",
+  "description": "Independent enterprise super-admin Android application for managing MovieGhor streaming content, users, RBAC roles, community moderation, analytics, and system health.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
