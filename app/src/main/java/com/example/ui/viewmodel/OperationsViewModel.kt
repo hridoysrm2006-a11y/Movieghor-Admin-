@@ -56,18 +56,6 @@ class OperationsViewModel(
     private val _exportedCollectionJson = MutableStateFlow<Pair<String, String>?>(null)
     val exportedCollectionJson: StateFlow<Pair<String, String>?> = _exportedCollectionJson.asStateFlow()
 
-    // AI Assistant & Smart Insights
-    private val _chatMessages = MutableStateFlow<List<AiChatMessage>>(emptyList())
-    val chatMessages: StateFlow<List<AiChatMessage>> = _chatMessages.asStateFlow()
-
-    private val _chatState = MutableStateFlow<UiState<Unit>>(UiState.Success(Unit))
-    val chatState: StateFlow<UiState<Unit>> = _chatState.asStateFlow()
-
-    private val _insightsState = MutableStateFlow<UiState<SmartAnalyticsInsight?>>(UiState.Success(null))
-    val insightsState: StateFlow<UiState<SmartAnalyticsInsight?>> = _insightsState.asStateFlow()
-
-    private val chatHistory = mutableListOf<Content>()
-
     fun clearFeedback() { _feedback.value = null }
     fun clearExport() { _exportedCollectionJson.value = null }
 
