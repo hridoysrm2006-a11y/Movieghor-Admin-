@@ -98,7 +98,7 @@ fun MovieGhorAdminRoot() {
             FirebaseFirestore.getInstance()
         }
         val authRepo = remember(db) { AdminAuthRepository(db) }
-        val prefsRepo = remember(appContext) { PreferencesRepository(appContext) }
+        val prefsRepo = remember(appContext) { PreferencesRepository(context) }
 
         val sessionVM: AdminSessionViewModel = viewModel(
             key = "session_${user.uid}",
