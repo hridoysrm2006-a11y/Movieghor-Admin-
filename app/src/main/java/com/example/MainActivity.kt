@@ -92,12 +92,10 @@ fun MovieGhorAdminRoot() {
     }
 
     key(user.uid) {
-        val appContext = context.applicationContext
-        val databaseId = remember(appContext) {
-            appContext.getString(R.string.firestore_database_id)
-        }
-        val db = remember(databaseId) {
-            FirebaseFirestore.getInstance(databaseId)
+        // MovieGhor consumer app uses the default Firestore database.
+        // Both apps must use this same database; do not point Admin to an AI Studio named database.
+        val db = remember {
+            FirebaseFirestore.getInstance()
         }
         val authRepo = remember(db) { AdminAuthRepository(db) }
         val prefsRepo = remember(appContext) { PreferencesRepository(appContext) }
